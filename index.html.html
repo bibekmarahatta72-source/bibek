@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Speech Arena – English Speech Writing Masterclass</title>
+<meta name="claude:search" content="A game-style English speech writing masterclass. Students climb six levels, earn XP and badges, and play basketball, cricket, speed quiz and fix-the-speech games, alone or in classroom teams. Dark neon design with a projector mode.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0c22;--bg2:#141736;--tx:#f2f3ff;--mu:#a9aed6;--pu:#8b5cf6;--or:#ff8a2a;--cy:#22e1ff;--ok:#3ee6a0;--no:#ff5d7a;--ln:#ffffff1c}
+*{box-sizing:border-box}html{font-size:16px;scroll-behavior:smooth}html.big{font-size:21px}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Manrope,system-ui,sans-serif;line-height:1.65;min-height:100vh;overflow-x:hidden}
+h1,h2,h3,h4,.disp{font-family:Unbounded,Manrope,system-ui,sans-serif;line-height:1.2;margin:0 0 .6rem}
+h1{font-size:clamp(2rem,6vw,4.2rem);font-weight:800}h2{font-size:clamp(1.5rem,3.6vw,2.4rem)}h3{font-size:1.15rem}p{margin:.4rem 0 .8rem}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:default}:focus-visible{outline:3px solid var(--cy);outline-offset:3px}[hidden]{display:none!important}
+#bg{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.blob{position:fixed;z-index:-2;border-radius:50%;filter:blur(90px);opacity:.35;animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(12vw,8vh) scale(1.2)}}
+.grad{background:linear-gradient(90deg,var(--cy),var(--pu) 50%,var(--or));-webkit-background-clip:text;background-clip:text;color:transparent}
+header{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);background:#0a0c22d9;border-bottom:1px solid var(--ln)}
+.bar{max-width:78rem;margin:auto;display:flex;gap:.5rem;align-items:center;padding:.55rem 1rem;flex-wrap:wrap}
+.brand{margin-right:auto;font-weight:800;text-decoration:none;color:var(--tx);font-size:1rem}
+nav{display:flex;gap:.2rem;flex-wrap:wrap}nav a{color:var(--mu);text-decoration:none;font-weight:800;font-size:.85rem;padding:.3rem .75rem;border-radius:99px}nav a.on,nav a:hover{background:linear-gradient(90deg,var(--pu),#5b3fd6);color:#fff}
+.hud{display:flex;gap:.5rem;align-items:center;font-weight:800;font-size:.85rem}.pill{border:1px solid var(--ln);background:#ffffff0d;border-radius:99px;padding:.25rem .75rem;white-space:nowrap}
+.xpbar{height:4px;background:linear-gradient(90deg,var(--cy),var(--pu),var(--or));width:0;transition:width .8s}
+main{max-width:72rem;margin:auto;padding:1.5rem 1rem 5rem}
+.view{animation:enter .5s cubic-bezier(.2,.8,.2,1)}@keyframes enter{from{opacity:0;transform:translateY(24px) scale(.98)}}
+.btn{border:0;border-radius:14px;padding:.7rem 1.3rem;font-weight:800;background:linear-gradient(135deg,var(--pu),#5b3fd6);color:#fff;box-shadow:0 5px 0 #33208a,0 10px 28px #8b5cf666;transition:transform .12s,box-shadow .12s,filter .2s;text-decoration:none;display:inline-block;margin:.25rem .25rem .25rem 0}
+.btn:hover{filter:brightness(1.15);transform:translateY(-2px)}.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #33208a}
+.btn.or{background:linear-gradient(135deg,#ffb02a,#ff5f2a);color:#1c0b00;box-shadow:0 5px 0 #a63a0d,0 10px 28px #ff8a2a66}
+.btn.cy{background:linear-gradient(135deg,#22e1ff,#2a8bff);color:#041428;box-shadow:0 5px 0 #14569b,0 10px 28px #22e1ff55}
+.btn.flat{background:#ffffff12;box-shadow:none;border:1px solid var(--ln)}.btn.sm{padding:.3rem .8rem;font-size:.85rem;margin:.15rem}
+.panel{background:linear-gradient(160deg,#ffffff14,#ffffff05);border:1px solid var(--ln);border-radius:26px 8px 26px 8px;padding:1.4rem;min-width:0;position:relative}
+.glow{box-shadow:0 0 0 1px #8b5cf655,0 0 50px -12px #8b5cf6aa}
+.grid{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));margin:1.2rem 0}
+.two{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));align-items:start}
+.grid>.panel{transition:transform .25s,border-color .25s,box-shadow .25s}.grid>.panel:hover{transform:translateY(-6px) rotate(-.4deg);border-color:var(--cy);box-shadow:0 18px 40px -18px #22e1ff88}
+.icon{font-size:1.7rem;display:inline-grid;place-items:center;width:3.4rem;height:3.6rem;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(135deg,var(--pu),var(--cy));margin-bottom:.5rem}
+.kick{font-weight:800;color:var(--cy);font-size:.9rem}.mu{color:var(--mu)}
+.eg{border-left:4px solid var(--or);background:#ff8a2a14;border-radius:0 14px 14px 0;padding:.6rem .9rem}
+.tabs{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0}.tab{border:1px solid var(--ln);background:#ffffff0d;border-radius:99px;padding:.4rem 1rem;font-weight:800}.tab[aria-pressed=true]{background:linear-gradient(90deg,var(--or),#ff5f8a);color:#1c0520;border-color:transparent}
+table{width:100%;border-collapse:collapse}th{color:var(--cy);text-align:left}th,td{padding:.6rem;border-bottom:1px solid var(--ln);vertical-align:top}.scroll{overflow-x:auto}
+.part{border-left:5px solid var(--c);padding:.2rem 0 .2rem .9rem;margin:.9rem 0;transition:.3s}.part b.tag{background:var(--c);color:#0a0c22;border-radius:6px;padding:0 .5rem;font-size:.72rem}.part p{margin:.25rem 0}.title{text-align:center;font-weight:800;font-size:1.3rem}
+.bad{color:var(--no)}.good{color:var(--ok)}
+details{margin:.6rem 0}summary{cursor:pointer;font-weight:800}
+input[type=text],textarea,select{background:#05061599;border:2px solid var(--ln);border-radius:14px;padding:.65rem .9rem;width:100%}option{background:#141736}textarea{min-height:20rem;resize:vertical}input:focus,textarea:focus{border-color:var(--cy)}
+.chip{display:inline-block;border-radius:99px;padding:.1rem .7rem;margin:.15rem;font-size:.85rem;font-weight:800;background:#ffffff10;color:var(--mu)}.chip.ok{background:#3ee6a02b;color:var(--ok)}
+.meter{height:.7rem;border-radius:99px;background:#ffffff14;overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--pu),var(--or));transition:width .7s}
+.opts{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));margin:1rem 0}
+.opt{text-align:left;display:flex;gap:.8rem;align-items:center;border:2px solid var(--ln);border-radius:18px;background:#ffffff0c;padding:.85rem 1rem;font-weight:800;transition:transform .15s,border-color .15s}.opt:hover:not(:disabled){transform:translateY(-3px);border-color:var(--cy)}
+.opt b{flex:none;display:grid;place-items:center;width:2rem;height:2rem;border-radius:9px;background:var(--c);color:#0a0c22}
+.opt.right{border-color:var(--ok);background:#3ee6a033;animation:pop .5s}.opt.wrong{border-color:var(--no);background:#ff5d7a33;animation:shake .4s}
+@keyframes pop{50%{transform:scale(1.05)}}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+/* home */
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:1rem;align-items:center;min-height:70vh}.hero svg{width:100%;max-width:28rem;justify-self:center}
+.float{animation:float 5s ease-in-out infinite}@keyframes float{50%{transform:translateY(-12px)}}.ring{transform-origin:200px 200px;animation:spin 24s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.journey{position:relative;max-width:46rem;margin:1.5rem auto}.journey:before{content:"";position:absolute;left:2.4rem;top:1rem;bottom:1rem;width:6px;border-radius:6px;background:linear-gradient(var(--cy),var(--pu),var(--or))}
+.node{display:flex;gap:1.2rem;align-items:center;text-decoration:none;color:var(--tx);margin:1.1rem 0;position:relative;transition:transform .2s}.node:hover{transform:translateX(10px)}
+.node .hex{flex:none;width:5rem;height:5.4rem;display:grid;place-items:center;font-size:1.6rem;font-weight:800;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#2a2d55;border:0}
+.node.done .hex{background:linear-gradient(135deg,var(--ok),var(--cy));color:#042}.node.next .hex{background:linear-gradient(135deg,var(--or),#ff5f8a);animation:pop 1.6s infinite}
+.badge{display:inline-flex;flex-direction:column;align-items:center;width:7.5rem;text-align:center;font-size:.75rem;font-weight:800;margin:.4rem;opacity:.35;filter:grayscale(1)}.badge span{font-size:2rem;width:4.2rem;height:4.2rem;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--cy),var(--pu),var(--or),var(--cy));margin-bottom:.3rem}.badge.got{opacity:1;filter:none}
+.lb li{display:flex;justify-content:space-between;border-bottom:1px solid var(--ln);padding:.4rem 0}.lb{padding:0;list-style:none}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}.row input{flex:1;min-width:10rem;width:auto}
+/* games */
+.game{clip-path:none;text-align:left}.game .em{font-size:3.6rem;display:block;animation:float 4s ease-in-out infinite}
+.scores{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin:.5rem 0 1rem}
+.team{min-width:9rem;text-align:center;border-radius:18px;padding:.5rem 1rem;background:#ffffff0c;border:2px solid var(--ln);border-top:6px solid var(--c);transition:.3s}.team.on{border-color:var(--c);box-shadow:0 0 30px -6px var(--c);transform:scale(1.07)}.team .n{display:block;font-size:2rem;font-weight:800;font-family:Unbounded,sans-serif}
+.qtext{font-size:clamp(1.2rem,2.6vw,1.8rem);text-align:center}
+canvas.court{width:100%;max-width:max(20rem,calc(58vh * 2));margin:auto;scroll-margin-top:6rem;height:auto;border-radius:22px;display:block;border:2px solid var(--ln)}
+.center{text-align:center}.timer{font-size:2.6rem;font-weight:800}.timer.low{color:var(--no);animation:pop 1s infinite}
+.line{display:block;width:100%;text-align:left;border:2px dashed var(--ln);background:transparent;border-radius:12px;padding:.5rem .8rem;margin:.4rem 0}.line:hover:not(:disabled){border-color:var(--cy);background:#22e1ff12}.line.sel{border-color:var(--or);background:#ff8a2a22}.line.found{border-style:solid;border-color:var(--ok);background:#3ee6a022}
+#toast{position:fixed;left:50%;top:4.6rem;transform:translate(-50%,-300%);z-index:60;background:linear-gradient(90deg,var(--pu),var(--or));padding:.7rem 1.3rem;border-radius:99px;font-weight:800;transition:transform .4s;max-width:92vw;text-align:center;visibility:hidden}#toast.on{transform:translate(-50%,0);visibility:visible}
+#fx{position:fixed;inset:0;z-index:50;pointer-events:none;width:100%;height:100%}
+.trophy{font-size:7rem;animation:float 3s ease-in-out infinite}
+.playing .hero{display:none}
+@media(max-width:60rem){header{position:relative}.hero{grid-template-columns:1fr}nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto}.big .brand{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+</style>
+</head>
+<body>
+<div class="blob" style="width:40vw;height:40vw;background:#6d35ff;left:-10vw;top:-10vw"></div><div class="blob" style="width:30vw;height:30vw;background:#ff7a1a;right:-8vw;top:40vh;animation-delay:-6s"></div><div class="blob" style="width:28vw;height:28vw;background:#00c2ff;left:30vw;bottom:-12vw;animation-delay:-11s"></div>
+<canvas id="bg"></canvas><canvas id="fx"></canvas>
+<header><div class="bar"><a class="brand disp" href="#home">🎤 SPEECH <span class="grad">ARENA</span></a>
+<nav><a href="#home">Home</a><a href="#journey">Journey</a><a href="#arena">Game Arena</a><a href="#compete">Competition</a><a href="#revision">Revision</a></nav>
+<div class="hud"><span class="pill" id="hudName"></span><span class="pill">⚡ <span id="hudXP">0</span> XP</span><button class="btn flat sm" id="proj" aria-pressed="false">📽 Projector</button></div></div><div class="xpbar" id="xpbar"></div></header>
+<main id="app"></main>
+<div id="toast" role="status"></div>
+<template id="t-what">
+<h2>What is speech writing?</h2>
+<p class="eg"><b>Speech writing</b> is writing ideas that are meant to be spoken to an audience (a group of listeners). You write it, but people hear it.</p>
+<div class="grid">
+<div class="panel"><span class="icon">🎯</span><h3>Purpose</h3><p>To <b>inform</b> (give facts), <b>persuade</b> (change minds), <b>inspire</b> (encourage action) or <b>celebrate</b> (honour a person or day).</p></div>
+<div class="panel"><span class="icon">✨</span><h3>A good speech is…</h3><p>Clear, well organised, polite, lively, focused on one topic, and spoken directly to listeners with words like <i>you</i> and <i>we</i>.</p></div>
+<div class="panel"><span class="icon">🏫</span><h3>Where and when</h3><p>School assemblies, speech contests, annual functions, Children's Day, Environment Day, welcome and farewell programmes, and community meetings.</p></div>
+</div>
+<div class="scroll"><table><tr><th>Point</th><th>Speech</th><th>Essay</th></tr>
+<tr><td>For</td><td>Listeners</td><td>Readers</td></tr>
+<tr><td>Beginning</td><td>Greets the audience</td><td>No greeting</td></tr>
+<tr><td>Language</td><td>Direct: "Dear friends, we must…"</td><td>Usually less direct: "People should…"</td></tr>
+<tr><td>Sentences</td><td>Short and easy to hear</td><td>Can be longer</td></tr>
+<tr><td>Ending</td><td>Message and thank you</td><td>Conclusion only</td></tr></table></div>
+</template><template id="t-essential"><div class="grid">
+<div class="panel"><h3>✅ Essential</h3><p>A suitable greeting, an introduction that names the topic, organised body paragraphs, a conclusion and a thank-you.</p></div>
+<div class="panel"><h3>➕ Optional or style</h3><p>A title (add it unless your teacher or the question says otherwise), a quotation, a question to the audience, introducing yourself, a short slogan.</p></div>
+</div>
+</template><template id="t-impress">
+<h2>How to impress your audience</h2>
+<div class="grid">
+<div class="panel"><span class="icon">👂</span><h3>Grab attention</h3><p>Ask a question, share a surprising idea or paint a picture.</p><p class="eg">"Can you imagine a day without water?"</p></div>
+<div class="panel"><span class="icon">🚪</span><h3>Interesting introduction</h3><p>Hook first, then name your topic clearly.</p><p class="eg">"Every drop counts. Today, I am going to speak about saving water."</p></div>
+<div class="panel"><span class="icon">🧩</span><h3>Logical order</h3><p>Try: problem → causes → effects → solutions. Or: meaning → importance → action.</p></div>
+<div class="panel"><span class="icon">🔤</span><h3>Simple, strong words</h3><p>Write "help", not "facilitate". Write "harmful", not "deleterious".</p></div>
+<div class="panel"><span class="icon">🙌</span><h3>Keep them engaged</h3><p>Use <i>we</i>, give local examples, and repeat a key idea once.</p><p class="eg">"Our rivers, our hills, our responsibility."</p></div>
+<div class="panel"><span class="icon">🚀</span><h3>Powerful ending</h3><p>Sum up, then give one action or hope.</p><p class="eg">"Let us save water today so that we have water tomorrow."</p></div>
+</div>
+<div class="grid">
+<div class="panel"><h3>Opening lines</h3><ul><li>"Have you ever wondered what makes a nation strong?"</li><li>"Imagine a village where no child goes to school."</li><li>"As the saying goes, health is wealth."</li></ul></div>
+<div class="panel"><h3>Closing lines</h3><ul><li>"The change we want begins with us."</li><li>"Let us start today, not tomorrow."</li><li>"Together, we can build a better Nepal."</li></ul></div>
+</div>
+</template><template id="t-revision">
+<h2>Quick revision</h2>
+<div class="grid">
+<div class="panel"><h3>📄 Format</h3><ol><li>Title</li><li>Greeting and salutation</li><li>Introduction</li><li>Main body</li><li>Conclusion</li><li>Thank you</li></ol></div>
+<div class="panel"><h3>🪜 Steps</h3><ol><li>Understand topic</li><li>Know audience and purpose</li><li>Collect ideas</li><li>Open well</li><li>Develop points</li><li>Link ideas</li><li>Conclude</li><li>Check</li></ol></div>
+<div class="panel"><h3>💬 Expressions</h3><p><b>Greet:</b> Respected chairperson…<br><b>Start:</b> Today, I stand before you to…<br><b>Add:</b> Firstly, Moreover, In addition<br><b>Opinion:</b> I strongly believe that…<br><b>End:</b> To conclude…</p></div>
+<div class="panel"><h3>⚠️ Avoid</h3><ul><li>Essay style</li><li>Forgetting listeners</li><li>Repeating ideas</li><li>Hard words used wrongly</li><li>No paragraphs</li><li>Sudden ending</li></ul></div>
+</div>
+<div class="panel" style="margin-top:1rem"><h3>✔ Final checklist</h3><div id="final"></div></div>
+</template><template id="t-worked"><div class="panel"><h3>Worked example <small>(practice question written for this site)</small></h3>
+<p class="eg">"Your school is celebrating World Environment Day. Write a speech in about <b>150 words</b> on <b>plastic pollution</b>, mentioning its <b>effects</b> and <b>ways to reduce it</b>."</p>
+<p><b>1. Keywords:</b> Environment Day (occasion) · speech (form) · 150 words (length) · plastic pollution (topic) · effects, ways to reduce (must include both).</p>
+<p><b>2. Audience and purpose:</b> teachers and students; to make them use less plastic.</p>
+<p><b>3. Plan:</b></p>
+<div class="scroll"><table><tr><th>Part</th><th>Notes</th><th>About</th></tr><tr><td>Greeting</td><td>chairperson, teachers, friends</td><td>15 words</td></tr><tr><td>Introduction</td><td>question + topic</td><td>30 words</td></tr><tr><td>Body 1</td><td>effects: blocked drains, dirty soil, animals</td><td>45 words</td></tr><tr><td>Body 2</td><td>solutions: cloth bags, refill bottles, sorting</td><td>40 words</td></tr><tr><td>Ending</td><td>appeal + thank you</td><td>20 words</td></tr></table></div>
+<p><b>4. Write, then check.</b> <button class="tab" data-try="1" type="button">Try this topic in Practice →</button></p></div>
+</template>
+<script>
+const parts=[
+['1. Title','Tells listeners the topic at a glance.','Write 2 to 7 words in the centre. Use capital letters for important words.','The Importance of Reading','Writing a long sentence as the title.'],
+['2. Greeting','Shows respect and gets attention.','Greet the most senior person first, then teachers, then friends.','Respected chairperson, honourable chief guest, respected teachers and my dear friends, good morning!','Writing "Hi guys", or greeting a chief guest when the question mentions none (in a class speech, "Respected teacher and dear friends" is enough).'],
+['3. Introduction','Names the topic and creates interest.','Start with a hook, then say what you will speak about.','Have you ever travelled to another world without leaving your chair? A book can take you there. Today, I am going to speak about the importance of reading.','Starting the main points without naming the topic.'],
+['4. Main body','Explains your ideas with reasons and examples.','Write 2 or 3 short paragraphs. Give each one main idea and link them.','Firstly, reading gives us knowledge. It also improves our vocabulary, which helps us in every subject.','Putting everything in one long paragraph.'],
+['5. Conclusion','Sums up and leaves a message.','Begin with "To conclude", remind listeners of the main idea and ask for action.','To conclude, books are our true friends. Let us all read for at least twenty minutes every day.','Adding a completely new point at the end.'],
+['6. Thank you','Politely closes the speech.','Write one short sentence on a new line.','Thank you for your patient listening.','Forgetting it, or writing "The End".']];
+const ex=['The Importance of Reading',parts[1][3],parts[2][3],[parts[3][3],'Moreover, reading builds our imagination. A good story lets us understand how other people live and feel.'],parts[4][3],parts[5][3]];
+const steps=[
+['Understand the topic','Read the question twice. Underline the topic, the occasion, the word limit and every point you must include.','Topic: save water. Must include: why it matters and how to save it.'],
+['Identify purpose and audience','Ask: Who is listening? What should they think or do?','Audience: students and teachers. Purpose: persuade them not to waste water.'],
+['Collect and organise ideas','Jot quick notes, then group and number them.','Importance: drinking, farming, health. Actions: close taps, repair leaks, collect rainwater.'],
+['Write an interesting opening','Greet, hook the audience and name the topic.','"What would you do if your tap ran dry tomorrow? Today, I will speak about saving water."'],
+['Develop main points','One paragraph, one idea: point, reason, example.','"Water is essential for health. We need it to drink and to keep clean. Dirty water can spread diseases."'],
+['Use linking words','Join ideas so listeners can follow you.','"Moreover, farmers need water to grow food. Therefore, we must not waste it."'],
+['Write a meaningful conclusion','Sum up, give an action, then thank the audience.','"To conclude, every drop matters. Let us close our taps. Thank you."'],
+['Check your work','Check grammar, spelling, punctuation, paragraphs and word count.','Wrong: "Water are precious." Correct: "Water is precious."']];
+const vocab=[
+['Greeting','Use at the very beginning. Choose only the people who are really there.',['Respected chairperson…','Honourable chief guest…','Respected teachers and my dear friends…','Good morning to everyone present here.']],
+['Introducing','Use after the greeting to tell listeners your topic.',['Today, I stand before you to speak about…','It is my privilege to share my thoughts on…','I am going to talk about…']],
+['Adding points','Use in the body. "Firstly" starts your list. The others add a related point.',['Firstly, …','Moreover, …','Furthermore, …','In addition, …','On the other hand, … (for a contrast)','For example, …']],
+['Opinions','Use when you give your own view. Follow it with a reason.',['In my opinion, …','I strongly believe that…','From my point of view, …']],
+['Concluding','Use only in the last paragraph.',['To conclude, …','In conclusion, …','Let us all remember that…','Thank you for your patient listening.']]];
+const G='Respected chairperson, respected teachers and my dear friends, good morning!';
+const T='Thank you for your patient listening.';
+const samples=[
+['Education: The Light of Life',G,'What can a thief never steal from you? The answer is your education. Today, I stand before you to speak about the importance of education.',['Firstly, education gives us knowledge and skills. It teaches us to read, write, calculate and think. With these skills, we can find good work and solve the problems of daily life.','Moreover, education builds good character. It teaches us to respect others, to tell the difference between right and wrong, and to stay away from false beliefs. An educated person can also help family members understand health, money and their rights.','Furthermore, education develops our country. Nepal needs skilled teachers, doctors, engineers and farmers. When every child, both girl and boy, gets a chance to study, the whole society moves forward.'],'To conclude, education is the light that removes the darkness of ignorance. Let us study sincerely and encourage every child around us to go to school.',T],
+['Stop Pollution, Save Our Earth',G,'Look around you. Is the air fresh and is the river clean? Today, I am going to speak about environmental pollution, a serious problem of our time.',['Pollution means making our surroundings dirty and harmful. Smoke from vehicles and factories pollutes the air. Waste and chemicals pollute our rivers and soil. Loud horns cause noise pollution.','Its effects are dangerous. Polluted air can cause breathing problems, and dirty water spreads diseases. It also harms animals, plants and the natural beauty that attracts visitors to Nepal.','However, we can reduce pollution. We should plant trees, sort our waste and use less plastic. We can walk or cycle for short journeys. The government should also make sure that rules are followed.'],'In conclusion, the earth is our only home. Let us all remember that a clean environment begins with our own habits. Let us start today.',T],
+['Discipline: The Key to Success',G,'A river flows safely between its banks, but without them it may cause a flood. In the same way, our life needs limits. Today, I wish to speak about the importance of discipline.',['Discipline means following good rules and controlling our own behaviour. It includes coming to school on time, doing homework, listening to others and waiting for our turn.','Firstly, discipline helps us use time well. A student who studies regularly feels less worried before examinations. Moreover, it helps us build good habits and earn the trust of others.','Discipline is also important for society. When people follow traffic rules and respect public property, life becomes safer and more peaceful. Real discipline does not come from fear. It comes from understanding what is right.'],'To conclude, discipline is the bridge between our goals and our success. Let us practise it at home, at school and on the road.',T],
+['Technology: A Friend or an Enemy?',G,'A few taps on a phone can connect us with someone across the world. Isn\'t that amazing? Today, I am going to speak about the advantages and disadvantages of technology.',['Technology has many advantages. It makes communication fast and helps us learn through online lessons and digital libraries. Doctors use machines to find diseases, and farmers use tools to save time and effort.','On the other hand, it has disadvantages. Too much screen time can disturb our sleep and study. Some people spread false news or bully others online. Personal information can also be stolen if we are careless.','Therefore, we should use technology wisely. We should limit our screen time, protect our passwords and check information before sharing it.'],'In conclusion, technology is a good servant but a bad master. It is up to us to control it. Let us use it to learn, create and help others.',T],
+['Health Is Wealth',G,'Can a rich person enjoy money while lying sick in bed? Probably not. Today, I am honoured to speak about the importance of health and hygiene.',['Good health means being well in body and mind. Healthy people can study, work and play with energy. To stay healthy, we need balanced food, regular exercise and enough sleep.','Hygiene is equally important. We should wash our hands with soap before eating and after using the toilet. We should brush our teeth, take baths regularly and wear clean clothes. These simple habits help to prevent many diseases.','Furthermore, we must keep our homes and school clean. Safe drinking water and proper waste disposal protect the whole community.'],'To conclude, health is our greatest treasure, and hygiene is one way to guard it. Let us form healthy habits today for a happier tomorrow.',T],
+['Youth: Builders of a New Nepal',G,'Who will lead Nepal twenty years from now? The answer is sitting right here. Today, I stand before you to speak about the role of youth in nation building.',['Young people have energy, courage and new ideas. Firstly, we should educate ourselves and learn useful skills. Skilled youth can start businesses, improve farming and use technology to solve local problems.','Moreover, we can serve our communities. We can join cleanliness campaigns, help during floods or earthquakes and teach others what we know. We should also respect all languages, cultures and castes.','Furthermore, responsible youth stand against corruption and discrimination. They follow the law and share their opinions peacefully. Nation building begins with honest behaviour in daily life.'],'In conclusion, the future of Nepal is not something we should only wait for. We must build it. Let us work with honesty, skill and unity.',T]];
+const names=['Education','Pollution','Discipline','Technology','Health & Hygiene','Youth'];
+const mist=[
+['Writing an essay instead of a speech','Education is important for people. This essay discusses it.','Dear friends, today I am going to speak about why education matters to us.'],
+['Forgetting the audience','Students should keep the school clean.','Friends, let us keep our school clean. Will you join me?'],
+['Inappropriate opening','Hey guys, what\'s up?','Respected teachers and my dear friends, good morning!'],
+['Repeating the same idea','Trees are useful. Trees have many uses. Trees help us a lot.','Trees give us oxygen. Moreover, their roots hold the soil and help to prevent landslides.'],
+['Unnecessarily complicated words','We must ameliorate our deleterious environmental predicament.','We must improve our damaged environment.'],
+['Poor paragraph organisation','Phones help study, also sleep is bad, also news, passwords, and doctors use machines.','Paragraph 1: benefits of phones. Paragraph 2: problems. Paragraph 3: safe use.'],
+['Weak conclusion','That is all. Bye.','To conclude, let us use our phones wisely. Thank you.'],
+['Grammar and spelling errors','Every students have to recieve education.','Every student has to receive education.']];
+const TIPS=[
+['❓','Understand the question','Find the form, topic, occasion, audience and word limit.'],['🔑','Find keywords','Underline words like "effects", "importance", "advantages" and "ways". Answer each one.'],['🗺️','Plan first','Spend 2 to 3 minutes on a quick outline.'],['📚','Organise paragraphs','Greeting, introduction, 2 body paragraphs, conclusion, thank you.'],['📏','Manage word limit','Know your average words per line, then count lines. Give most words to the body.'],['✍️','Stay accurate','Use sentences you can write correctly. Watch subject and verb agreement, tense and articles.'],['🔍','Check the answer','Read once for content, once for grammar, once for spelling and punctuation.']];
+const mk=(title,intro,b,concl)=>[title,G,intro,b,concl,T];
+const Q=[
+['Education',150,'Your school is holding a speech contest. Write a speech on why every girl and boy should get an education.',mk('Education for Every Child','Should any child be left at home while others go to school? Today, I am going to speak about education for every girl and boy.',['Firstly, education is the right of every child. It gives knowledge, skills and confidence. An educated girl or boy can earn a living and make wise decisions. Such a person can also care for the family and serve the community.','Moreover, equal education makes society stronger. It helps to reduce child marriage, poverty and discrimination. However, some children still miss school because of money problems or old beliefs. We must support them. Parents, teachers and neighbours can talk to families and help these children return to school.'],'To conclude, a nation cannot move forward if half of its talent is left behind. Let us encourage every child to study.')],
+['Plastic pollution',150,'Your school is celebrating World Environment Day. Write a speech on plastic pollution, mentioning its effects and ways to reduce it.',mk('Say No to Plastic','How many plastic bags did your family bring home this week? Today, on World Environment Day, I will speak about plastic pollution.',['Plastic is cheap and light, but it stays in nature for a very long time. It blocks drains and can cause flooding in towns. It also spoils the soil. Animals may eat it and fall ill. Burning it releases harmful smoke. In rivers, plastic waste spoils the beauty of our country.','However, we can solve this problem together. We should carry cloth bags, refill water bottles and sort our waste. Schools can also organise clean-up programmes. Shopkeepers can encourage customers to bring their own bags.'],'In conclusion, let us reduce, reuse and recycle. A small change in our habits can make a big difference.')],
+['Mobile phones and technology',200,'Write a speech to be delivered at your school assembly on the proper use of mobile phones by students.',mk('Use Phones Wisely','Which do you pick up first in the morning, your book or your phone? Today, I am going to speak about the proper use of mobile phones.',['A mobile phone is a useful tool. We can search for information, watch educational videos, use dictionaries and contact our families in an emergency. It can make learning easier and more interesting. Many students also use it to practise English pronunciation.','On the other hand, careless use creates problems. Playing games for hours wastes our study time and disturbs our sleep. Looking at the screen for too long can tire our eyes. Some students also share private photos or false news without thinking.','Therefore, we should set a fixed time for phone use. We should keep phones away while studying and before sleeping. We should never share passwords with strangers. If someone troubles us online, we must tell a parent or a teacher. Parents and schools can guide us, but the real responsibility is ours.'],'To conclude, a phone should help our life, not control it. Let us be smart users of smartphones.')],
+['Discipline',150,'You are the class captain. Write a speech to your classmates on the need for discipline at school.',mk('Discipline Makes Us Better','Can we learn well in a class where everyone speaks at once? Today, I wish to talk about discipline at school.',['Discipline means behaving well and following rules. Firstly, it creates a calm place to learn. When we listen quietly, teachers can teach better and everyone understands more.','Moreover, it builds good habits. Coming on time, completing homework and keeping our classroom clean make us responsible people. These habits will help us throughout our lives. A disciplined class also respects others, waits for its turn and solves disagreements peacefully.'],'To conclude, discipline is not a punishment. It is a path to success. Let us begin with ourselves and set a good example for our juniors.')],
+['Social responsibility',200,'Your community is organising a youth programme. Write a speech on the social responsibilities of young people.',['Our Society, Our Responsibility','Respected chairperson, honoured guests and dear friends, good morning!','What kind of society do we want to live in? A clean, safe and kind one, of course. Today, I am going to speak about the social responsibilities of young people.',['Social responsibility means caring about others and doing our part for the community. It does not always require money. Small actions can bring great change.','Firstly, we should keep public places clean and protect public property such as parks, taps and schools. We should follow traffic rules and encourage our friends to do the same.','Moreover, we should help those in need. We can assist elderly people, donate old books and volunteer during disasters. We must also speak politely against unfair treatment based on caste, gender or disability.','Furthermore, we can share correct information and refuse to spread rumours on social media. Before forwarding any message, we should check whether it is true and whether it may hurt someone.'],'In conclusion, a good society is not built by the government alone. It is built by responsible citizens. Let each of us do one helpful act every week.',T]],
+['Health and hygiene',150,'Your school is running a Health Week. Write a speech on the importance of personal hygiene.',mk('Clean Habits, Healthy Life','When did you last wash your hands with soap? Today, I am going to speak about the importance of personal hygiene.',['Personal hygiene means keeping our body and clothes clean. We should bathe regularly, brush our teeth twice a day, cut our nails and wear clean clothes.','These habits protect us from many diseases. In addition, they help us feel fresh and confident. Washing hands before eating and after using the toilet is especially important because germs spread easily through our hands. We should also use a clean handkerchief and cover our mouth while coughing or sneezing.'],'To conclude, cleanliness begins with each person. Let us practise good habits every day and teach them to younger children at home.')]];
+const Z=[
+['What is speech writing?',['Writing ideas to be spoken to an audience','Writing a private diary','Copying a news story','Writing a letter to one friend'],'A speech is written so that it can be spoken to listeners.'],
+['Which order is correct?',['Greeting, introduction, body, conclusion, thank you','Introduction, thank you, body, greeting','Body, greeting, conclusion, introduction','Conclusion, body, introduction, greeting'],'Greet first, then introduce, explain, conclude and thank.'],
+['Which is the most suitable greeting?',['Respected teachers and my dear friends, good morning!','Hey guys!','Dear Sir, I am writing to you.','Once upon a time…'],'It is polite and speaks directly to the listeners.'],
+['Who should usually be greeted first?',['The chairperson or most senior person','Your best friend','Yourself','The youngest student'],'Formal greetings normally begin with the most senior person.'],
+['What should an introduction do?',['Create interest and name the topic','Thank the audience and stop','List every detail','Give a completely different topic'],'Listeners need a reason to listen and must know the topic.'],
+['What is best for a body paragraph?',['One main idea with a reason or example','Five unrelated ideas','Only greetings','The same sentence repeated'],'One idea per paragraph is easy to follow.'],
+['Which linking word adds another point?',['Moreover','However','To conclude','Although'],'"Moreover" adds. "However" and "Although" show contrast.'],
+['Which expression begins a conclusion?',['In conclusion','Firstly','For example','Good morning'],'It tells listeners you are about to finish.'],
+['What should a conclusion avoid?',['A completely new point','A summary','A call to action','A final message'],'New points at the end confuse listeners.'],
+['Which sentence sounds most like a speech?',['Friends, let us protect our rivers.','Rivers are discussed in this essay.','River protection: refer to the table below.','Yours faithfully, a student.'],'It speaks directly to the audience.'],
+['Which sentence is grammatically correct?',['Every student has a role to play.','Every students have a role to play.','Every student have a role to play.','Every students has a role to play.'],'"Every" takes a singular noun and verb.'],
+['The question says "about 150 words". What should you do?',['Plan so that your answer is close to 150 words','Write as much as possible','Write only 50 words','Ignore the limit'],'Following the limit helps you stay focused.']];
+
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const app=$('#app'),TC=['#22e1ff','#ff8a2a','#a78bfa','#3ee6a0','#ff5d9e','#ffd23f'];
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---------- session state ---------- */
+const fresh=()=>({done:[],got:[],badges:[],xp:0,baskets:0});
+let S={name:'Player 1',players:{'Player 1':fresh()},drafts:{},comp:null};
+try{S=JSON.parse(sessionStorage.getItem('arena'))||S}catch{}
+const save=()=>{try{sessionStorage.setItem('arena',JSON.stringify(S))}catch{}};
+const me=()=>S.players[S.name];
+const BADGES=[['first','🚀','First Steps'],['format','📐','Format Master'],['half','🔥','Halfway Hero'],['champ','👑','Speech Champion'],['hoop','🏀','Sharp Shooter'],['homer','🏏','Six Hitter'],['flash','⚡','Lightning Mind'],['editor','🔍','Eagle Editor'],['writer','✍️','Speech Writer'],['quiz','🧠','Quiz Master']];
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2400)}
+function count(el,to){const from=+el.textContent||0;if(calm||from===to){el.textContent=to;return}const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/700);el.textContent=Math.round(from+(to-from)*k);if(k<1&&el.isConnected)requestAnimationFrame(f)})(t0)}
+function hud(){$('#hudName').textContent='👤 '+S.name;count($('#hudXP'),me().xp);$('#xpbar').style.width=me().done.length/6*100+'%'}
+function xp(n,key){const p=me();if(key){if(p.got.includes(key))return;p.got.push(key)}p.xp+=n;save();hud();toast('+'+n+' XP')}
+function badge(id){const p=me();if(p.badges.includes(id))return;p.badges.push(id);save();const b=BADGES.find(x=>x[0]===id);setTimeout(()=>{toast(`${b[1]} Badge unlocked: ${b[2]}`);confetti(140)},500)}
+/* ---------- effects ---------- */
+const fx=$('#fx'),fc=fx.getContext('2d');let bits=[],fxOn=false;
+function confetti(n=90){if(calm)return;fx.width=innerWidth;fx.height=innerHeight;for(let i=0;i<n;i++)bits.push({x:innerWidth/2+(Math.random()-.5)*200,y:innerHeight*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*14-3,c:TC[i%6],r:Math.random()*6.28,s:5+Math.random()*7});if(!fxOn){fxOn=true;requestAnimationFrame(tick)}}
+function tick(){fc.clearRect(0,0,fx.width,fx.height);bits=bits.filter(b=>b.y<fx.height+20);for(const b of bits){b.x+=b.vx;b.y+=b.vy;b.vy+=.35;b.vx*=.99;b.r+=.2;fc.save();fc.translate(b.x,b.y);fc.rotate(b.r);fc.fillStyle=b.c;fc.fillRect(-b.s/2,-b.s/4,b.s,b.s/2);fc.restore()}if(bits.length)requestAnimationFrame(tick);else{fxOn=false;fc.clearRect(0,0,fx.width,fx.height)}}
+const bg=$('#bg'),bc=bg.getContext('2d');let stars=[];
+function sizeBg(){bg.width=innerWidth;bg.height=innerHeight;stars=Array.from({length:Math.min(70,innerWidth/18)},()=>[Math.random()*bg.width,Math.random()*bg.height,Math.random()*2+.5,Math.random()*.3+.05])}
+function paintBg(){bc.clearRect(0,0,bg.width,bg.height);bc.fillStyle='#cfd6ff88';for(const s of stars){s[1]-=s[3];if(s[1]<0)s[1]=bg.height;bc.beginPath();bc.arc(s[0],s[1],s[2],0,7);bc.fill()}if(!calm)requestAnimationFrame(paintBg)}
+sizeBg();paintBg();addEventListener('resize',sizeBg);
+/* ---------- shared pieces ---------- */
+const tpl=id=>$('#'+id).innerHTML;
+function tabs(el,names,fn){el.innerHTML=names.map((n,i)=>`<button class="tab" data-i="${i}">${n}</button>`).join('');const pick=i=>{[...el.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));fn(i)};el.onclick=e=>{if(e.target.dataset.i!==undefined)pick(+e.target.dataset.i)};pick(0)}
+const PC=['#e5e7ff','#c4a6ff','#5cb8ff','#3ee6a0','#ffab5e','#ff7d96'],LB=['TITLE','GREETING','INTRODUCTION','BODY','CONCLUSION','THANK YOU'];
+const part=(k,t,l)=>`<div class="part" style="--c:${PC[k]}" data-k="${k}"><b class="tag">${l||LB[k]}</b><p class="${k===0?'title':''}">${t}</p></div>`;
+const speech=s=>part(0,s[0])+part(1,s[1])+part(2,s[2])+s[3].map((p,i)=>part(3,p,'BODY '+(i+1))).join('')+part(4,s[4])+part(5,s[5]);
+const words=s=>[s[1],s[2],...s[3],s[4],s[5]].join(' ').split(/\s+/).filter(Boolean).length;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+/* question bank: first option is correct */
+const MORE=[
+['What is the main purpose of a persuasive speech?',['To change what listeners think or do','To list page numbers','To copy a textbook','To confuse the audience'],'Persuading means changing minds or encouraging action.'],
+['Which line is the best hook?',['Can you imagine a day without water?','My speech is about a thing.','This is paragraph one.','I have nothing much to say.'],'A question makes listeners think.'],
+['Which part comes just before the thank-you line?',['Conclusion','Greeting','Title','Introduction'],'The conclusion sums up, then you thank the audience.'],
+['Which phrase gives your own opinion?',['I strongly believe that…','Respected chairperson…','Thank you for listening.','Firstly…'],'It shows that the view is yours.'],
+['Which linking word shows contrast?',['However','Moreover','In addition','Firstly'],'"However" introduces a different side.'],
+['Which is the best title?',['Trees: Our Green Friends','I am going to write a long speech about many trees','speech','Good morning'],'A title is short and names the topic.'],
+['How is a speech different from an essay?',['It speaks directly to an audience','It never has paragraphs','It has no topic','It must rhyme'],'A speech greets and addresses listeners.'],
+['Which ending is the strongest?',['Let us plant one tree each and protect it.','That is all. Bye.','I forgot what else to say.','Here is one more new problem.'],'It sums up with a clear action.'],
+['What should you do before writing?',['Plan your main points','Write the thank-you only','Skip the question','Choose the hardest words'],'A plan keeps ideas in order.'],
+['Which sentence uses simple, effective words?',['We must protect our rivers.','We must safeguard our fluvial ecosystems forthwith.','Rivers necessitate ameliorative endeavours.','Aquatic conservation is imperative henceforth.'],'Listeners understand simple words at once.'],
+['How many main ideas should one body paragraph have?',['One','Five','Ten','None'],'One idea per paragraph is clear to follow.'],
+['Which sentence is correct?',['Water is precious.','Water are precious.','Water precious is.','Waters is preciouses.'],'"Water" is uncountable and takes a singular verb.']];
+const BANK=[...Z,...MORE];let deck=[];
+const draw=()=>{if(!deck.length)deck=shuffle(BANK);return deck.pop()};
+function optionsHTML(q){return shuffle([0,1,2,3]).map((i,n)=>`<button class="opt" style="--c:${TC[n]}" data-a="${i}"><b>${'ABCD'[n]}</b><span>${q[1][i]}</span></button>`).join('')}
+function lock(root){$$('.opt',root).forEach(o=>{o.disabled=true;if(o.dataset.a==='0')o.classList.add('right')})}
+/* ---------- home ---------- */
+const HERO=`<svg viewBox="0 0 400 400" role="img" aria-label="A speaker on a glowing stage"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22e1ff"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#ff8a2a"/></linearGradient></defs>
+<g class="ring" fill="none" stroke="url(#g)"><circle cx="200" cy="200" r="185" stroke-dasharray="3 14" stroke-width="4"/><circle cx="200" cy="200" r="160" stroke-dasharray="90 40" stroke-width="3" opacity=".6"/></g>
+<path d="M200 40L90 340h220z" fill="url(#g)" opacity=".16"/><ellipse cx="200" cy="345" rx="140" ry="20" fill="url(#g)" opacity=".5"/>
+<g class="float"><path d="M140 265v-50q4-42 60-44q56 2 60 44v50z" fill="#8b5cf6"/><path d="M183 172l17 26l17-26z" fill="#fff"/><circle cx="200" cy="128" r="42" fill="#e8b48c"/><path d="M156 128q-4-56 46-56q48 2 42 52q-14-4-24-24q-24 24-64 28z" fill="#17101f"/><circle cx="186" cy="131" r="4" fill="#17101f"/><circle cx="216" cy="131" r="4" fill="#17101f"/><path d="M188 148q13 11 26 0" stroke="#7a3b2e" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M255 215q44-4 50-55" stroke="#8b5cf6" stroke-width="20" fill="none" stroke-linecap="round"/><circle cx="306" cy="150" r="13" fill="#e8b48c"/>
+<path d="M118 248h164l-16 96H134z" fill="#161a3f" stroke="url(#g)" stroke-width="4"/><rect x="106" y="236" width="188" height="16" rx="8" fill="url(#g)"/><text x="200" y="310" text-anchor="middle" font-size="38">🎤</text></g>
+<text class="float" x="40" y="120" font-size="38">🏆</text><text class="float" x="335" y="260" font-size="34">⭐</text><text class="float" x="50" y="290" font-size="32">🏀</text><text class="float" x="315" y="95" font-size="32">🏏</text></svg>`;
+const LEVELS=[['Understanding Speech Writing','Meaning, purpose and occasions','💡'],['Mastering the Format','The six parts of a speech','📐'],['Building the Introduction','Greetings, planning and hooks','🚪'],['Developing the Main Body','Paragraphs, linking and vocabulary','🧱'],['Creating Powerful Conclusions','Endings people remember','🚀'],['Mastering the Complete Speech','Samples, mistakes, practice and quiz','👑']];
+const journey=()=>{const d=me().done,nx=[1,2,3,4,5,6].find(i=>!d.includes(i));return `<div class="journey">`+LEVELS.map((l,i)=>`<a class="node ${d.includes(i+1)?'done':i+1===nx?'next':''}" href="#level-${i+1}"><span class="hex">${d.includes(i+1)?'✔':l[2]}</span><span><span class="kick">Level ${i+1}</span><h3>${l[0]}</h3><span class="mu">${l[1]} · 50 XP + checkpoint</span></span></a>`).join('')+'</div>'};
+function home(){const p=me();app.innerHTML=`<div class="hero"><div><div class="kick">English Speech Writing Masterclass</div><h1>Learn it.<br>Play it.<br><span class="grad">Speak it.</span></h1><p class="mu">Climb six levels, win classroom games and write speeches people want to hear.</p><a class="btn or" href="#level-${[1,2,3,4,5,6].find(i=>!p.done.includes(i))||1}">▶ Start Learning</a><a class="btn cy" href="#arena">🎮 Game Arena</a><a class="btn flat" href="#compete">🏆 Classroom Competition</a></div>${HERO}</div>
+<div class="two"><div class="panel glow"><h3>🏅 Leaderboard</h3><p class="mu">Players in this session. Type a name to add or switch player.</p><form class="row" id="who"><input type="text" id="nm" maxlength="18" placeholder="Student name" aria-label="Student name"><button class="btn sm">Play as</button></form><ol class="lb">${Object.entries(S.players).sort((a,b)=>b[1].xp-a[1].xp).map(([n,v],i)=>`<li><b>${['🥇','🥈','🥉'][i]||i+1} ${esc(n)}</b><span>${v.xp} XP</span></li>`).join('')}</ol></div>
+<div class="panel"><h3>Achievement badges</h3>${BADGES.map(b=>`<div class="badge ${p.badges.includes(b[0])?'got':''}"><span>${b[1]}</span>${b[2]}</div>`).join('')}</div></div>`;
+$('#who').onsubmit=e=>{e.preventDefault();const n=$('#nm').value.trim();if(!n)return;if(!Object.hasOwn(S.players,n))S.players[n]=fresh();S.name=n;save();hud();home()}}
+function journeyView(){app.innerHTML=`<h2>Your <span class="grad">learning journey</span></h2><p class="mu">${me().done.length} of 6 levels complete.</p><div class="meter"><i style="width:${me().done.length/6*100}%"></i></div>${journey()}`}
+/* ---------- levels ---------- */
+const stepsHTML=ids=>ids.map((i,n)=>{const s=steps[i];return `<details class="panel" ${n?'':'open'}><summary>Step ${i+1}: ${s[0]}</summary><p>${s[1]}</p><p class="eg"><b>Example:</b> ${s[2]}</p></details>`}).join('');
+function wordBox(el,idx){el.innerHTML='<div class="tabs"></div><div></div>';const[t,l]=el.children;tabs(t,idx.map(i=>vocab[i][0]),j=>{const v=vocab[idx[j]];l.innerHTML=`<p class="mu"><b>When to use:</b> ${v[1]}</p>`+v[2].map(x=>`<p class="eg">${x}</p>`).join('')})}
+const impress=ids=>{const t=document.createElement('div');t.innerHTML=tpl('t-impress');const c=$$('.grid',t)[0].children;return '<div class="grid">'+ids.map(i=>c[i].outerHTML).join('')+'</div>'};
+const lineList=i=>{const t=document.createElement('div');t.innerHTML=tpl('t-impress');return $$('.grid',t)[1].children[i].outerHTML};
+const CHECK=[[0,6,12],[1,3,14],[2,4,13],[5,6,22],[7,8,19]];
+const CONTENT=[
+v=>{v.innerHTML=tpl('t-what')},
+v=>{v.innerHTML=`<p class="mu">Choose a part to view its purpose, how to write it, an example and a common mistake.</p><div class="tabs" id="pt"></div><div class="two"><div class="panel glow" id="pi" aria-live="polite"></div><div class="panel" id="fs"></div></div>${tpl('t-essential')}<p class="mu">These are widely used school conventions. Always follow your question and your teacher.</p>`;
+ $('#fs').innerHTML=speech(['The Importance of Reading',parts[1][3],parts[2][3],[parts[3][3],'Moreover, reading builds our imagination. A good story lets us understand how other people live and feel.'],parts[4][3],parts[5][3]]);
+ tabs($('#pt'),parts.map(p=>p[0]),i=>{const p=parts[i];$('#pi').innerHTML=`<h3 style="color:${PC[i]}">${p[0]}</h3><h4>Purpose</h4><p>${p[1]}</p><h4>How to write it</h4><p>${p[2]}</p><h4>Example</h4><p class="eg">${p[3]}</p><h4 class="bad">Common mistake</h4><p>${p[4]}</p>`;$$('#fs .part').forEach(e=>{const on=+e.dataset.k===i;e.style.opacity=on?1:.4;e.style.transform=on?'translateX(6px)':''})})},
+v=>{v.innerHTML=`<h3>Plan, then open</h3>${stepsHTML([0,1,2,3])}<h3>Hooks that work</h3>${impress([0,1])}${lineList(0)}<h3>Greetings and introductions</h3><div class="panel" id="wb"></div>`;wordBox($('#wb'),[0,1])},
+v=>{v.innerHTML=`<h3>Build your paragraphs</h3>${stepsHTML([4,5])}${impress([2,3,4])}<h3>Linking and opinion expressions</h3><div class="panel" id="wb"></div>`;wordBox($('#wb'),[2,3])},
+v=>{v.innerHTML=`<h3>Finish strongly</h3>${stepsHTML([6])}${impress([5])}${lineList(1)}<h3>Concluding expressions</h3><div class="panel" id="wb"></div>`;wordBox($('#wb'),[4])},
+v=>{v.innerHTML=`${stepsHTML([7])}<h3>Sample speeches</h3><p class="mu">Each colour shows a different part.</p><div class="tabs" id="st"></div><div class="panel glow" id="sm"></div>
+<h3 style="margin-top:2rem">Common mistakes</h3>${mist.map(m=>`<details class="panel"><summary>${m[0]}</summary><div class="two"><div><b class="bad">✘ Incorrect</b><p>${m[1]}</p></div><div><b class="good">✔ Better</b><p>${m[2]}</p></div></div></details>`).join('')}
+<h3 style="margin-top:2rem">Writing tips for tests</h3><div class="grid">${TIPS.map(t=>`<div class="panel"><span class="icon">${t[0]}</span><h3>${t[1]}</h3><p>${t[2]}</p></div>`).join('')}</div>${tpl('t-worked')}
+<h3 style="margin-top:2rem" id="prac">Practice studio</h3><div class="panel"><label for="q"><b>Choose a question</b></label><select id="q">${Q.map((q,i)=>`<option value="${i}">Question ${i+1}: ${q[0]} (about ${q[1]} words)</option>`).join('')}</select><p class="eg" id="qt"></p><p class="mu">Include a greeting, introduction, body, conclusion and thank-you. Leave a blank line between parts.</p>
+<div class="two"><div><textarea id="ans" aria-label="Your speech" placeholder="Start with your greeting..."></textarea><p id="wc"></p><div id="ck"></div><p class="mu">These simple checks cannot judge grammar or ideas.</p><button class="btn sm" id="sub">Submit speech (+30 XP)</button><button class="btn sm cy" id="show">Show suggested answer</button><button class="btn sm flat" id="clr">Clear</button></div><div id="mod" hidden></div></div>
+<div id="cmp" hidden><h4>Compare and tick</h4>${['My greeting suits this audience.','My introduction names the topic clearly.','I answered every point in the question.','Each body paragraph has one main idea.','My ending gives a clear message.','I checked spelling, tense and punctuation.'].map(x=>`<label style="display:block"><input type="checkbox"> ${x}</label>`).join('')}</div></div>
+<h3 style="margin-top:2rem">Final quiz</h3><div class="panel glow" id="quiz"></div>`;
+ tabs($('#st'),['Education','Pollution','Discipline','Technology','Health & Hygiene','Youth'],i=>{$('#sm').innerHTML=speech(samples[i])+`<p class="mu">About ${words(samples[i])} words without the title. Shorten or expand to match your word limit.</p>`});
+ practice();quiz();$('[data-try]').onclick=()=>{$('#q').value=1;$('#q').onchange();$('#prac').scrollIntoView()}}];
+function practice(){const qs=$('#q'),a=$('#ans'),key=()=>S.name+'|'+qs.value;
+ const check=()=>{const t=a.value,n=(t.match(/\S+/g)||[]).length,lim=Q[qs.value][1];$('#wc').innerHTML=`<b>${n}</b> words · aim for about ${lim}`;$('#ck').innerHTML=[['Greeting',/respected|honou?rable|dear|good (morning|afternoon|evening)/i.test(t.slice(0,200))],['Topic introduced',/speak|talk|share|topic|thoughts/i.test(t)],['Paragraphs (4+)',t.split(/\n\s*\n/).filter(x=>x.trim()).length>=4],['Linking words',/firstly|moreover|furthermore|in addition|however|therefore|on the other hand/i.test(t)],['Conclusion',/to conclude|in conclusion|let us|finally/i.test(t)],['Thank you',/thank/i.test(t)],['Length',n>=lim*.85&&n<=lim*1.2]].map(c=>`<span class="chip ${c[1]?'ok':''}">${c[1]?'✔':'○'} ${c[0]}</span>`).join('')};
+ const reveal=on=>{$('#mod').hidden=$('#cmp').hidden=!on;$('#show').textContent=on?'Hide suggested answer':'Show suggested answer'};
+ qs.onchange=()=>{const q=Q[qs.value];$('#qt').innerHTML=`<b>${q[2]}</b> (about ${q[1]} words)`;a.value=S.drafts[key()]||'';$('#mod').innerHTML=`<h4>Suggested answer</h4><p class="mu">One good way, not the only way. About ${words(q[3])} words.</p>`+speech(q[3]);reveal(false);$$('#cmp input').forEach(c=>c.checked=false);check()};
+ a.oninput=()=>{S.drafts[key()]=a.value;save();check()};
+ $('#show').onclick=()=>reveal($('#mod').hidden);
+ $('#clr').onclick=e=>{const b=e.target;if(b.textContent==='Clear'){b.textContent='Press again to clear';setTimeout(()=>b.textContent='Clear',3000);return}b.textContent='Clear';a.value='';a.oninput()};
+ $('#sub').onclick=()=>{const n=(a.value.match(/\S+/g)||[]).length;if(n<80)return toast('Write at least 80 words to submit.');if(me().got.includes('w'+qs.value))return toast('Already submitted. Try another question.');xp(30,'w'+qs.value);badge('writer');confetti()};
+ qs.onchange()}
+function quiz(){let n=0,score=0;const box=$('#quiz');(function show(){
+ if(n===Z.length){const pc=Math.round(score/n*100);box.innerHTML=`<div class="center"><div class="trophy">${pc>=75?'🏆':'📘'}</div><h3>Your score: ${score} / ${n} (${pc}%)</h3><p>${pc>=75?'Great work!':'Good try. Visit Revision and try again.'}</p><button class="btn or">Retake quiz</button></div>`;if(pc>=75)confetti(160);if(score>=10)badge('quiz');$('button',box).onclick=()=>{n=score=0;show()};return}
+ const q=Z[n];box.innerHTML=`<div class="meter"><i style="width:${n/Z.length*100}%"></i></div><p class="mu">Question ${n+1} of ${Z.length} · Score ${score}</p><h3>${q[0]}</h3><div class="opts">${optionsHTML(q)}</div><div class="fb" aria-live="polite"></div>`;
+ $$('.opt',box).forEach(o=>o.onclick=()=>{const ok=o.dataset.a==='0';lock(box);if(ok){score++;xp(10,'z'+n);confetti(35)}else o.classList.add('wrong');$('.fb',box).innerHTML=`<p class="eg"><b>${ok?'Correct!':'Not quite.'}</b> ${q[2]}</p><button class="btn">${n===Z.length-1?'Final score':'Next question →'}</button>`;$('.fb button',box).onclick=()=>{n++;show()}})})()}
+function level(k){const l=LEVELS[k-1];app.innerHTML=`<div class="kick">Level ${k} of 6</div><h2><span class="grad">${l[0]}</span></h2><div id="lv"></div><div id="cp"></div><p class="row" style="margin-top:1.5rem">${k>1?`<a class="btn flat" href="#level-${k-1}">← Level ${k-1}</a>`:''}<button class="btn or" id="fin"></button>${k<6?`<a class="btn" href="#level-${k+1}">Level ${k+1} →</a>`:'<a class="btn" href="#arena">Enter the Arena →</a>'}</p>`;
+ CONTENT[k-1]($('#lv'));
+ if(CHECK[k-1]){const c=$('#cp');c.innerHTML='<h3 style="margin-top:2rem">⚡ Checkpoint <span class="mu">+10 XP each</span></h3>'+CHECK[k-1].map(i=>`<div class="panel" style="margin:.8rem 0" data-q="${i}"><b>${BANK[i][0]}</b><div class="opts">${optionsHTML(BANK[i])}</div><p class="fb mu" aria-live="polite"></p></div>`).join('');
+  $$('[data-q]',c).forEach(d=>$$('.opt',d).forEach(o=>o.onclick=()=>{const i=d.dataset.q,ok=o.dataset.a==='0';lock(d);if(ok){xp(10,'c'+k+'-'+i);confetti(40)}else o.classList.add('wrong');$('.fb',d).textContent=(ok?'Correct! ':'Not quite. ')+BANK[i][2]}))}
+ const f=$('#fin'),paint=()=>{const d=me().done.includes(k);f.textContent=d?'✔ Level complete':'Complete level (+50 XP)';f.disabled=d};paint();
+ f.onclick=()=>{me().done.push(k);xp(50,'L'+k);paint();confetti(130);const n=me().done.length;badge('first');if(k===2)badge('format');if(n>=3)badge('half');if(n===6)badge('champ');hud()}}
+function revision(){app.innerHTML=`<h2>Five-minute <span class="grad">revision</span></h2>${tpl('t-revision').replace(/<h2>.*?<\/h2>/,'')}`;
+ $('#final').innerHTML=['I followed the topic and every point in the question.','I wrote a suitable greeting.','My introduction names the topic.','My body has clear paragraphs and linking words.','My conclusion gives a message.','I wrote a thank-you line.','I checked grammar, spelling, punctuation and word count.'].map(x=>`<label style="display:block"><input type="checkbox"> ${x}</label>`).join('');
+ app.insertAdjacentHTML('beforeend','<div class="panel glow center" style="margin-top:1.5rem"><h2>Speak to people, not just to paper</h2><p>Title → Greet → Introduce → Explain → Conclude → Thank</p><p class="grad disp" style="font-size:1.6rem">Thank you! Any questions?</p><a class="btn or" href="#compete">Start a class competition</a></div>')}
+/* ---------- games ---------- */
+const GAMES={basket:['🏀','Basketball Challenge','Right answer: shoot. Wrong answer: you miss.'],cricket:['🏏','Cricket Challenge','Right answer: hit runs. Wrong answer: you are out.'],speed:['⏱️','Speed Quiz','Faster right answers score more.'],fix:['🛠️','Fix the Speech','Hunt down every mistake.']};
+let GM=null,keys=null,timer=null;
+const stop=()=>{clearInterval(timer);timer=null;keys=null;GM=null};
+const cards=()=>`<div class="grid">${Object.entries(GAMES).map(([k,g])=>`<button class="panel game glow" data-g="${k}"><span class="em">${g[0]}</span><h3>${g[1]}</h3><span class="mu">${g[2]}</span></button>`).join('')}</div>`;
+function arena(){stop();app.innerHTML=`<div class="kick">Play solo as ${esc(S.name)}</div><h2>CLASSROOM <span class="grad">GAME ARENA</span></h2><p class="mu">Pick a game. For team play on the projector, use <a href="#compete" style="color:var(--cy)">Competition mode</a>.</p>${cards()}`;$$('[data-g]').forEach(b=>b.onclick=()=>start(b.dataset.g,false))}
+function compete(){stop();const c=S.comp;
+ if(!c){app.innerHTML=`<h2>Classroom <span class="grad">competition</span></h2><div class="panel glow"><p>Enter 2 to 6 team names.</p><div id="tl"></div><button class="btn sm flat" id="add">+ Add team</button><p><button class="btn or" id="go">🏁 Start competition</button></p><p class="mu">Teams take turns. The presenter clicks the answer the team chooses, or presses Reveal for no points.</p></div>`;
+  const add=v=>{if($$('#tl input').length<6)$('#tl').insertAdjacentHTML('beforeend',`<p><input type="text" maxlength="18" value="${v}" aria-label="Team name"></p>`)};add('Team Comets');add('Team Tigers');
+  $('#add').onclick=()=>add('Team '+($$('#tl input').length+1));
+  $('#go').onclick=()=>{const t=$$('#tl input').map(i=>i.value.trim()).filter(Boolean);if(t.length<2)return toast('Enter at least two team names.');S.comp={teams:t.map(n=>({name:n,score:0})),turn:0,over:false};save();compete()};return}
+ if(c.over)return winner();
+ app.innerHTML=`<h2>Choose the <span class="grad">next game</span></h2><div class="scores" id="sb"></div>${cards()}<div class="center"><button class="btn or" id="end">🏆 Finish and crown the winner</button><button class="btn flat" id="new">New teams</button></div>`;
+ GM={comp:true};board();GM=null;
+ $$('[data-g]').forEach(b=>b.onclick=()=>start(b.dataset.g,true));$('#end').onclick=()=>{c.over=true;save();winner()};
+ $('#new').onclick=e=>{const b=e.target;if(b.textContent==='New teams'){b.textContent='Press again to reset scores';return}S.comp=null;save();compete()}}
+function winner(){const t=[...S.comp.teams].sort((a,b)=>b.score-a.score),w=t.filter(x=>x.score===t[0].score);app.innerHTML=`<div class="center"><div class="trophy">🏆</div><h1 class="grad">${w.length>1?'It is a tie!':esc(t[0].name)+' wins!'}</h1>${w.length>1?`<h3>${w.map(x=>esc(x.name)).join(' & ')}</h3>`:''}<div class="panel glow" style="max-width:30rem;margin:auto"><ol class="lb">${t.map((x,i)=>`<li><b>${i+1}. ${esc(x.name)}</b><span>${x.score} points</span></li>`).join('')}</ol></div><p><button class="btn" id="back">Keep playing</button><button class="btn flat" id="new">New competition</button></p></div>`;
+ confetti(260);setTimeout(()=>$('#back')&&confetti(180),1200);$('#back').onclick=()=>{S.comp.over=false;save();compete()};$('#new').onclick=()=>{S.comp=null;save();compete()}}
+const players=()=>GM.comp?S.comp.teams:GM.solo;
+const turn=()=>GM.comp?S.comp.turn%S.comp.teams.length:0;
+function board(){const b=$('#sb');if(!b)return;const p=players(),old=$$('.n',b).map(e=>+e.textContent);b.innerHTML=p.map((t,i)=>`<div class="team ${i===turn()&&!GM.fixed?'on':''}" style="--c:${TC[i]}">${esc(t.name)}<span class="n">${old[i]??t.score}</span></div>`).join('');$$('.n',b).forEach((e,i)=>count(e,p[i].score))}
+function award(n,i=turn()){players()[i].score+=n;save();board()}
+function pass(){if(GM.comp){S.comp.turn++;save()}}
+function start(type,comp){stop();GM={type,comp,solo:[{name:S.name,score:0}],round:0,rounds:comp?S.comp.teams.length*4:8};
+ app.innerHTML=`<div class="row"><button class="btn sm flat" id="quit">← Games</button><h3 style="margin:0">${GAMES[type][0]} ${GAMES[type][1]}</h3></div><div class="scores" id="sb"></div><div id="stage"></div>`;
+ $('#quit').onclick=()=>comp?compete():arena();board();type==='fix'?fixGame(0):round()}
+function round(){const st=$('#stage');keys=null;clearInterval(timer);
+ if(GM.round>=GM.rounds)return over();
+ GM.round++;board();const q=draw(),speed=GM.type==='speed',limit=20;let answered=false,left=limit;
+ st.innerHTML=`<p class="center mu">Question ${GM.round} of ${GM.rounds}${GM.comp?` · <b style="color:${TC[turn()]}">${esc(players()[turn()].name)}</b> to answer`:''}</p>${speed?`<div class="center"><div class="timer" id="tm">${limit}</div><div class="meter"><i id="tb" style="width:100%"></i></div><button class="btn or" id="go">▶ Start timer</button></div>`:''}
+ <div class="panel glow"><p class="qtext disp">${q[0]}</p><div class="opts">${optionsHTML(q)}</div><div class="center"><button class="btn sm flat" id="rev">👁 Reveal answer</button></div></div><div id="after" aria-live="polite"></div>`;
+ const opts=$$('.opt',st);
+ const after=(msg,extra='')=>{$('#after').innerHTML=`<div class="center"><p class="eg" style="text-align:left"><b>${msg}</b> ${q[2]}</p>${extra}<button class="btn" id="nx">${GM.round>=GM.rounds?'Final score':'Next question →'}</button></div>`;$('#nx').onclick=()=>{pass();round()}};
+ const finish=(o)=>{if(answered)return;answered=true;clearInterval(timer);lock(st);$('#rev').hidden=true;
+  if(!o){after(speed&&left<=0?'Time is up!':'Answer revealed.');return}
+  if(o.dataset.a!=='0'){o.classList.add('wrong');if(speed){after('Not quite.');return}const cr=GM.type==='cricket';after(cr?'Wrong answer. You are out!':'Wrong answer. The shot misses!');play(true);return}
+  if(!GM.comp)xp(10);
+  if(speed){const pts=100+Math.ceil(left)*10;award(pts);confetti(60);if(limit-left<=5)badge('flash');after(`Correct! +${pts} points.`);return}
+  award(10);confetti(40);after('Correct! +10 points. Now take your shot.'.replace('take your shot',GM.type==='cricket'?'face the ball':'take your shot'));play(false)};
+ opts.forEach(o=>o.onclick=()=>finish(o));$('#rev').onclick=()=>finish(null);
+ if(speed){opts.forEach(o=>o.disabled=true);$('#go').onclick=()=>{$('#go').hidden=true;opts.forEach(o=>o.disabled=false);const t0=Date.now();timer=setInterval(()=>{left=Math.max(0,limit-(Date.now()-t0)/1000);const e=$('#tm');if(!e)return clearInterval(timer);e.textContent=Math.ceil(left);e.classList.toggle('low',left<=5);$('#tb').style.width=left/limit*100+'%';if(!left)finish(null)},100)}}
+ keys=e=>{const i='abcd'.indexOf(e.key.toLowerCase()),j='1234'.indexOf(e.key),n=i>=0?i:j;if(n>=0&&!answered&&!opts[n].disabled)finish(opts[n])};
+ st.scrollIntoView({block:'nearest'})}
+function play(wrong){const cr=GM.type==='cricket',box=document.createElement('div');box.className='center';
+ box.innerHTML=`<p><canvas class="court" width="900" height="450" role="img" aria-label="${cr?'Cricket ground':'Basketball court'}"></canvas></p>${wrong?'':`<button class="btn or" style="font-size:1.4rem" id="act">${cr?'🏏 BOWL':'🏀 SHOOT'}</button><p class="mu">${cr?'Press BOWL, then HIT as the ball reaches the glowing ring. Space bar works too.':'Press SHOOT while the power marker is in the green zone. Space bar works too.'}</p>`}`;
+ $('#after').prepend(box);const nx=$('#nx');if(!wrong)nx.textContent='Skip →';
+ const btn=$('#act',box)||document.createElement('button'),who=turn();
+ const done=(pts,msg,good)=>{btn.disabled=true;btn.textContent=msg;if(pts){award(pts,who);confetti(good?200:90)}toast(pts?`${msg} +${pts}`:msg);nx.textContent=GM.round>=GM.rounds?'Final score':'Next question →'};
+ const act=(cr?cricket:basketball)($('canvas',box),btn,done,wrong);btn.onclick=act;
+ keys=wrong?null:e=>{if(e.code==='Space'){e.preventDefault();if(!btn.disabled)act()}};
+ box.style.scrollMarginTop='5rem';box.scrollIntoView({behavior:'smooth',block:'start'})}
+function ball(c,x,y,r,rot,base){c.save();c.translate(x,y);c.rotate(rot);c.beginPath();c.arc(0,0,r,0,7);c.fillStyle=base?'#fff':'#ff8a2a';c.shadowColor=base?'#fff':'#ff8a2a';c.shadowBlur=18;c.fill();c.shadowBlur=0;c.lineWidth=2;c.strokeStyle=base?'#e0334f':'#5a2400';c.beginPath();if(base){c.arc(-r,0,r*.75,-1,1);c.moveTo(r*.6,-r*.62);c.arc(r,0,r*.75,2.14,4.14)}else{c.moveTo(-r,0);c.lineTo(r,0);c.moveTo(0,-r);c.lineTo(0,r);c.moveTo(-r*.7,-r*.7);c.quadraticCurveTo(0,0,-r*.7,r*.7);c.moveTo(r*.7,-r*.7);c.quadraticCurveTo(0,0,r*.7,r*.7)}c.stroke();c.restore()}
+function line(c,pts,col,w){c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.beginPath();pts.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.stroke()}
+function dot(c,x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+function label(c,t,col){c.font='800 64px Unbounded,sans-serif';c.textAlign='center';c.lineWidth=8;c.strokeStyle='#0a0c22';c.strokeText(t,450,100);c.fillStyle=col;c.fillText(t,450,100)}
+function basketball(cv,btn,done,wrong){const c=cv.getContext('2d'),born=performance.now();let shot=null,ended=false;
+ const power=t=>{const k=((t-born)/1500)%1;return k<.5?k*2:2-k*2};
+ (function frame(t){if(!cv.isConnected)return;t=performance.now();
+  const g=c.createLinearGradient(0,0,0,450);g.addColorStop(0,'#1b1150');g.addColorStop(1,'#0a0c22');c.fillStyle=g;c.fillRect(0,0,900,450);
+  for(let i=0;i<60;i++)dot(c,(i*97)%900,20+(i*53)%130,4,TC[i%6]+'55');
+  c.fillStyle='#a5561f';c.fillRect(0,380,900,70);for(let x=0;x<900;x+=60)line(c,[[x,380],[x-30,450]],'#00000033',2);line(c,[[0,381],[900,381]],'#ffb267',3);
+  line(c,[[810,380],[810,110]],'#8b8fb8',12);line(c,[[808,90],[808,210]],'#fff',10);line(c,[[808,170],[760,170]],'#ff5d2a',8);
+  let bx=205,by=250,rot=0,sway=0,k=0;
+  if(shot){k=(t-shot.t)/1200;const a=Math.min(1,k);
+   bx=205+(shot.x-205)*a;by=250+(170-250)*a-190*4*a*(1-a);rot=k*9;
+   if(k>1){const f=(k-1)*1.2;if(shot.ok){bx=722;by=170+Math.min(210,f*f*380);sway=Math.sin(f*25)*8*Math.max(0,1-f)}else{bx=shot.x-f*190;by=170-150*f+420*f*f;if(by>360)by=360}}
+   if(k>1.05&&!ended){ended=true;if(shot.ok){me().baskets++;if(me().baskets>=3)badge('hoop')}done(shot.ok?20:0,shot.ok?'SWISH!':'MISSED!',shot.ok)}}
+  dot(c,150,230,24,'#e8b48c');line(c,[[150,256],[150,320]],'#8b5cf6',34);line(c,[[145,325],[128,378]],'#22e1ff',15);line(c,[[158,325],[178,378]],'#22e1ff',15);
+  line(c,shot?[[155,262],[200,225],[222,185]]:[[155,265],[180,292],[205,262]],'#e8b48c',11);
+  if(!shot||shot.ok===false||k<=1)ball(c,bx,by,22,rot);
+  line(c,[[684,170],[760,170]],'#ff5d2a',7);for(let i=0;i<5;i++){const x=686+i*18;line(c,[[x,172],[702+i*10+sway,225]],'#ffffffbb',2);line(c,[[x+2,172],[692+i*10+sway,225]],'#ffffff77',1.5)}
+  if(shot&&shot.ok&&k>1)ball(c,bx,by,22,rot);
+  const p=shot?shot.p:power(t);c.fillStyle='#ffffff22';c.fillRect(300,410,300,20);c.fillStyle='#3ee6a0';c.fillRect(300+300*.36,410,300*.28,20);c.fillStyle='#fff';c.fillRect(297+300*p,404,7,32);
+  if(ended)label(c,shot.ok?'SWISH!':'MISS',shot.ok?'#3ee6a0':'#ff5d7a');
+  if(!ended||k<2.2)requestAnimationFrame(frame)})();
+ if(wrong)setTimeout(()=>{const t=performance.now();shot={t,p:.15,ok:false,x:659}},500);
+ return()=>{if(shot||wrong)return;const t=performance.now(),p=power(t),ok=p>=.36&&p<=.64;shot={t,p,ok,x:ok?722:p<.5?650+p*60:790};btn.disabled=true}}
+function cricket(cv,btn,done,wrong){const c=cv.getContext('2d');let bowl=0,swing=0,res=null,ended=0;
+ const DUR=1700,IDEAL=.86,born=performance.now();
+ const seg=(a,b,f)=>[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];
+ const path=k=>{const u=k/IDEAL;if(u<.65)return seg([660,235],[390,388],(u/.65)**1.3);return seg([390,388],wrong?[132,352]:[255,318],(u-.65)/.35)};
+ (function frame(){if(!cv.isConnected)return;const t=performance.now();
+  if(wrong&&!bowl&&t-born>500)bowl=t;
+  const g=c.createLinearGradient(0,0,0,450);g.addColorStop(0,'#10245c');g.addColorStop(.6,'#2b1a5e');c.fillStyle=g;c.fillRect(0,0,900,450);
+  for(const x of[120,450,780]){line(c,[[x,150],[x,40]],'#8b8fb8',5);for(let i=-2;i<3;i++)dot(c,x+i*14,36,6,'#fff6c8')}
+  for(let i=0;i<70;i++)dot(c,(i*89)%900,185+(i*31)%45,5,TC[i%6]+'66');
+  c.fillStyle='#177a4e';c.fillRect(0,240,900,210);line(c,[[0,242],[900,242]],'#fff',4);
+  c.fillStyle='#d9ad72';c.fillRect(60,370,720,50);line(c,[[235,370],[235,420]],'#fff',4);line(c,[[640,370],[640,420]],'#fff',4);
+  const hit=wrong&&bowl?Math.max(0,(t-bowl)/DUR-IDEAL)*DUR/600:0;
+  [0,1,2].forEach(i=>{const x=108+i*13,f=Math.min(1,hit);line(c,[[x-f*(70-i*25),392-f*(i*20)],[x-f*(110-i*45),310+f*(i===1?-70:40)]],'#ffe2ad',7)});
+  if(!hit)line(c,[[106,308],[136,308]],'#ffd23f',5);else{const f=hit;dot(c,110-f*60,308-f*200+f*f*170,6,'#ffd23f');dot(c,134+f*30,308-f*230+f*f*190,6,'#ffd23f')}
+  const run=bowl?Math.min(1,(t-bowl)/350):0,bx=700-run*30;
+  dot(c,bx,252,17,'#e8b48c');line(c,[[bx,272],[bx,330]],'#ff8a2a',26);line(c,[[bx,330],[bx-22,388]],'#fff',11);line(c,[[bx,330],[bx+20,388]],'#fff',11);line(c,bowl?[[bx,282],[bx-35,240]]:[[bx,282],[bx+10,235]],'#e8b48c',9);
+  dot(c,195,262,22,'#e8b48c');dot(c,195,250,23,'#22e1ff');line(c,[[215,252],[215,272],[198,280]],'#cfd6ff',3);line(c,[[195,288],[192,345]],'#8b5cf6',32);line(c,[[186,348],[170,405]],'#fff',15);line(c,[[200,348],[222,405]],'#fff',15);
+  const s=swing?Math.min(1,(t-swing)/200):0,ang=1.9-s*2.7,hx=222,hy=318;line(c,[[196,298],[hx,hy]],'#e8b48c',11);const at=d=>[hx+Math.cos(ang)*d,hy+Math.sin(ang)*d];line(c,[at(0),at(30)],'#5a2400',8);line(c,[at(30),at(88)],'#ffd9a0',18);
+  if(!wrong){c.strokeStyle='#22e1ff';c.lineWidth=4;c.setLineDash([8,6]);c.beginPath();c.arc(255,318,28,0,7);c.stroke();c.setLineDash([])}
+  const red=(x,y,r,a)=>{c.save();c.shadowColor='#ff3355';c.shadowBlur=20;dot(c,x,y,r,'#e8233f');c.restore();line(c,[[x-Math.cos(a)*r,y-Math.sin(a)*r],[x+Math.cos(a)*r,y+Math.sin(a)*r]],'#fff',2)};
+  if(res&&res.pts){const f=Math.min(1,(t-swing)/1400),r=res.pts/10;
+   const x=255+(r>=4?660:r*190)*f,y=r===6?318-460*Math.sin(f*Math.PI*.6):r===4?318+74*Math.min(1,f*3)-Math.abs(Math.sin(f*14))*30*(1-f):318+74*f-Math.sin(f*Math.PI)*(70+r*30);
+   red(x,y,12,f*25);if(f>.2)label(c,res.msg,'#ffd23f');if(f>=1&&!ended){ended=t;done(res.pts,res.msg,r>=4);if(r===6)badge('homer')}}
+  else if(bowl){const k=(t-bowl)/DUR,end=wrong?IDEAL:1.12,p=path(Math.min(k,end));
+   if(wrong&&k>IDEAL){red(Math.max(60,132-hit*50),352+Math.min(36,hit*40),12,0);label(c,'OUT!','#ff5d7a');if(hit>1&&!ended){ended=t;done(0,'OUT!')}}
+   else{red(p[0],p[1],12,k*15);if(!wrong&&k>=end&&!ended){res={pts:0};ended=t;done(0,'MISSED!')}}}
+  else red(bx+10,230,10,0);
+  if(res&&!res.pts)label(c,'MISSED!','#ff5d7a');
+  if(!ended||t-ended<700)requestAnimationFrame(frame)})();
+ return()=>{const t=performance.now();if(wrong)return;if(!bowl){bowl=t;btn.textContent='🏏 HIT';return}if(swing||res)return;swing=t;const d=Math.abs((t-bowl)/DUR-IDEAL);
+  res=d<.045?{pts:60,msg:'SIX!'}:d<.09?{pts:40,msg:'FOUR!'}:d<.13?{pts:30,msg:'3 RUNS'}:d<.17?{pts:20,msg:'2 RUNS'}:d<.22?{pts:10,msg:'1 RUN'}:{pts:0};btn.disabled=true;if(!res.pts){ended=t;done(0,'MISSED!')}}}
+function over(){const st=$('#stage');keys=null;if(GM.comp){st.innerHTML=`<div class="center panel glow"><h2>Round complete!</h2><button class="btn" id="a">Choose next game</button><button class="btn or" id="b">🏆 Crown the winner</button></div>`;$('#a').onclick=compete;$('#b').onclick=()=>{S.comp.over=true;save();stop();winner()};confetti(100);return}
+ GM.fixed=true;board();st.innerHTML=`<div class="center panel glow"><div class="trophy">🏆</div><h2>Final score: ${GM.solo[0].score}</h2><button class="btn or" id="a">Play again</button><button class="btn flat" id="b">Other games</button></div>`;confetti(160);const t=GM.type;$('#a').onclick=()=>start(t,false);$('#b').onclick=arena}
+const FIX_TYPES=['Incorrect greeting','Weak introduction','Grammar mistake','Poor paragraph organisation','Weak conclusion','No mistake here'];
+const FIX=[[['Yo guys, what’s up?',0,'Respected teachers and my dear friends, good morning!'],['I will say some stuff. It is about trees.',1,'Can you imagine a world without trees? Today, I am going to speak about why we must protect them.'],['Trees give us oxygen and shade.',5],['Every people need to plants more tree.',2,'Every person needs to plant more trees.'],['Their roots hold the soil. My favourite food is momo. Forests are homes for animals.',3,'Their roots hold the soil. Forests are also homes for animals.'],['That’s it. Bye.',4,'To conclude, let us plant and protect trees. Thank you.']],
+[['Dear Sir, I am writing this letter to you all.',0,'Respected chairperson, teachers and dear friends, good morning!'],['Health. Okay, now the points.',1,'Is there anything more valuable than health? Today, I wish to speak about healthy habits.'],['We should eat a balanced diet.',5],['Exercise make our body strong.',2,'Exercise makes our body strong.'],['Sleep is important. Wash your hands. Football was invented long ago. Also sleep.',3,'Sleep is important because it rests the body and mind.'],['Regular exercise helps us stay active.',5],['Anyway, there is also pollution, which I did not talk about.',4,'In conclusion, let us choose healthy habits every day. Thank you.']]];
+function fixGame(k){const st=$('#stage'),L=FIX[k],total=L.filter(x=>x[1]!==5).length;let found=0,sel=null;
+ st.innerHTML=`<p class="center">Speech ${k+1} of ${FIX.length}: find <b>${total}</b> mistakes. Click a line, then name the problem. +20 each.</p><p class="center mu" id="whose"></p><div class="two"><div class="panel glow">${L.map((x,i)=>`<button class="line" data-l="${i}">${x[0]}</button>`).join('')}</div><div class="panel"><div id="types">${FIX_TYPES.map((t,i)=>`<button class="tab" style="margin:.2rem" data-t="${i}">${t}</button>`).join('')}</div><div id="msg" aria-live="polite"><p class="mu">Select a line to begin.</p></div><p><button class="btn sm flat" id="rv">👁 Reveal all</button><button class="btn sm" id="nx">${k<FIX.length-1?'Next speech →':'Finish'}</button></p></div></div>`;
+ const whose=()=>{board();$('#whose').innerHTML=GM.comp?`<b style="color:${TC[turn()]}">${esc(players()[turn()].name)}</b>, your turn`:''};whose();
+ const fixed=i=>{const b=$(`[data-l="${i}"]`,st);b.classList.add('found');b.disabled=true;b.innerHTML=`<s class="bad">${L[i][0]}</s><br><span class="good">✔ ${L[i][2]}</span>`};
+ $$('.line',st).forEach(b=>b.onclick=()=>{$$('.line',st).forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=+b.dataset.l;$('#msg').innerHTML='<p>Now choose the problem above.</p>'});
+ $$('[data-t]',st).forEach(b=>b.onclick=()=>{if(sel===null)return toast('Click a line first.');const t=+b.dataset.t,real=L[sel][1];
+  if(t===real&&real!==5){fixed(sel);found++;award(20);if(!GM.comp)xp(10);confetti(50);$('#msg').innerHTML=`<p class="good"><b>Correct! ${FIX_TYPES[t]}. +20</b></p>`;if(found===total){confetti(180);if(!GM.comp)badge('editor');$('#msg').innerHTML+='<p>All mistakes found!</p>'}}
+  else $('#msg').innerHTML=`<p class="bad"><b>${real===5?'That line is actually fine.':t===5?'Look again, this line has a problem.':'Not that type of mistake. Try again.'}</b></p>`;
+  sel=null;$$('.line',st).forEach(x=>x.classList.remove('sel'));pass();whose()});
+ $('#rv').onclick=()=>{L.forEach((x,i)=>{if(x[1]!==5)fixed(i)});$('#msg').innerHTML='<p>All corrections are shown.</p>';sel=null};
+ $('#nx').onclick=()=>k<FIX.length-1?fixGame(k+1):over()}
+/* ---------- router ---------- */
+function route(){stop();const h=location.hash.slice(1)||'home',m=h.match(/^level-([1-6])$/);
+ app.classList.remove('view');void app.offsetWidth;app.classList.add('view');
+ if(m)level(+m[1]);else({journey:journeyView,arena,compete,revision}[h]||home)();
+ $$('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+(m?'journey':h)));hud();scrollTo({top:0,behavior:'instant'})}
+addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash)route()});
+addEventListener('keydown',e=>{if(keys&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){if(e.code==='Space'&&e.target.tagName==='BUTTON')e.preventDefault();keys(e)}});
+addEventListener('keyup',e=>{if(e.code==='Space'&&keys&&e.target.tagName==='BUTTON')e.preventDefault()});
+$('#proj').onclick=()=>{const on=document.documentElement.classList.toggle('big');$('#proj').setAttribute('aria-pressed',on);$('#proj').textContent=on?'✕ Exit projector':'📽 Projector';try{(on?document.documentElement.requestFullscreen():document.fullscreenElement&&document.exitFullscreen())?.catch(()=>{})}catch{}};
+route();
+
+</script>
+</body>
+</html>
